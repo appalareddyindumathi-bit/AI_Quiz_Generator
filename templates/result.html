@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="card result result-hero">
+  <p class="eyebrow">Quiz Complete</p>
+  <h2>Thank you for your interest to attempt</h2>
+  <div class="score">{{ score }} / {{ total }}</div>
+  <p class="muted">
+    {% if score == total %}Outstanding! You answered every question correctly. 🏆
+    {% elif score >= total * 0.7 %}Excellent work — you have a strong grasp of the topic. 🎉
+    {% elif score >= total * 0.4 %}Good effort — keep practicing to improve your score.
+    {% else %}Keep learning — every attempt helps you grow stronger. {% endif %}
+  </p>
+  <a class="btn primary" href="{{ url_for('restart') }}">Try Again</a>
+</section>
+
+<section class="card">
+  <h3>Review</h3>
+  {% for a in answers %}
+  <div class="review {{ 'ok' if a.correct else 'bad' }}">
+    <div class="rq">Q{{ loop.index }}. {{ a.question }}</div>
+    <div>Your answer:
+      <strong>
+        {% if a.chosen >= 0 %}{{ questions[loop.index0].options[a.chosen] }}{% else %}(no answer){% endif %}
+      </strong>
+    </div>
+    {% if not a.correct %}
+    <div>Correct: <strong>{{ questions[loop.index0].options[a.correct_index] }}</strong></div>
+    {% endif %}
+    <div class="exp">{{ a.explanation }}</div>
+  </div>
+  {% endfor %}
+</section>
+{% endblock %}

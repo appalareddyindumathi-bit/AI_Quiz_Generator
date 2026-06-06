@@ -1,0 +1,43 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="card">
+  <div class="progress-row">
+    <span>Question {{ idx + 1 }} of {{ total }}</span>
+    <span id="timer" class="timer">{{ time_limit }}s</span>
+  </div>
+  <div class="progress"><div class="bar" style="width: {{ ((idx)/total*100)|round(0) }}%"></div></div>
+
+  <h2 class="qtext">{{ q.question }}</h2>
+
+  <form id="qform" method="post" action="{{ url_for('question') }}">
+    {% for opt in q.options %}
+    <label class="option option-card">
+      <input type="radio" name="choice" value="{{ loop.index0 }}" required />
+      <span class="letter">{{ ['A','B','C','D'][loop.index0] }}</span>
+      <span class="text">{{ opt }}</span>
+    </label>
+    {% endfor %}
+    <button class="btn primary" type="submit">Submit Answer</button>
+  </form>
+</section>
+
+<script>
+  let t = {{ time_limit }};
+  const el = document.getElementById('timer');
+  const form = document.getElementById('qform');
+  const iv = setInterval(() => {
+    t--;
+    el.textContent = t + 's';
+    if (t <= 0) {
+      clearInterval(iv);
+      if (!form.querySelector('input[name=choice]:checked')) {
+        const hidden = document.createElement('input');
+        hidden.type='hidden'; hidden.name='choice'; hidden.value='-1';
+        form.appendChild(hidden);
+        form.querySelectorAll('input[name=choice]').forEach(i => i.required = false);
+      }
+      form.submit();
+    }
+  }, 1000);
+</script>
+{% endblock %}

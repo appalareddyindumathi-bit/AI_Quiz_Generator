@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="card welcome hero-panel center-aligned">
+  <h2>Welcome to AI Quiz Generator</h2>
+
+  <p class="intro">
+    Dive into a personalized set of <strong>{{ total }}</strong> intelligent Python and Machine Learning questions.
+  </p>
+
+  <ul class="feature-bullets">
+    <li>💡 Instant smart explanations</li>
+    <li>📊 Dynamic performance scoring</li>
+    <li>🏆 Shareable completion badges</li>
+  </ul>
+
+  <div class="action-wrapper">
+    <a class="btn primary start-btn pulse-effect" href="{{ url_for('start') }}">
+      Start Challenge Now
+    </a>
+  </div>
+</section>
+{% endblock %}
